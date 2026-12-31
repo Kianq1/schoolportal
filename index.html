@@ -472,7 +472,11 @@
             }
         })();
 
-        fetch('news.json')
+        fetch(
+    'https://raw.githubusercontent.com/Kianq1/schoolportal/main/news.json?t='
+    + Date.now(),
+    { cache: 'no-store' }
+)
             .then(r => r.json())
             .then(items => {
                 for (const n of items) {
