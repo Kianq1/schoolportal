@@ -1,1 +1,6 @@
-window.SCHOOL_CONFIG = {name:'مدرسه ما', owner:'YOUR_USERNAME', repo:'YOUR_REPOSITORY', branch:'main'};
+window.SCHOOL_CONFIG = {
+    name: 'پورتال دانش‌آموزی',
+    owner: 'Kianq1',
+    repo: 'schoolportal',
+    branch: 'main'
+};
