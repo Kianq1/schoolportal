@@ -254,38 +254,348 @@
 
         .account-menu[hidden] {
             display: none;
-        }
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-        @media (max-width: 600px) {
-            main {
-                padding: 14px 12px;
-            }
+:root {
+    --bg: #f5f6ef;
+    --card: #ffffff;
+    --text: #24352d;
+    --muted: #68766e;
+    --primary: #39785b;
+    --primary-hover: #2d6048;
+    --border: #dce4da;
+    --header: #e1ebdf;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+}
 
-            .hero {
-                padding: 20px 15px;
-            }
+body.dark {
+    --bg: #151b18;
+    --card: #202923;
+    --text: #e7eee8;
+    --muted: #a6b6aa;
+    --primary: #78b895;
+    --primary-hover: #91cbaa;
+    --border: #35443a;
+    --header: #24332a;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
 
-            .panel {
-                padding: 15px;
-            }
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    direction: rtl;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    transition: background 0.25s, color 0.25s;
+}
 
-            header {
-                padding: 12px;
-                gap: 8px;
-            }
+/* Header */
 
-            nav {
-                gap: 12px;
-            }
+header {
+    position: relative;
+    background: var(--header);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 16px 20px 65px;
+    text-align: center;
+}
 
-            .tools select {
-                width: 100%;
-            }
+header h1 {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--text);
+}
 
-            .files {
-                grid-template-columns: 1fr;
-            }
-        }
+header p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 7px;
+}
+
+/* Account */
+
+header .account {
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    right: auto;
+    transform: translateY(-50%);
+    z-index: 100;
+}
+
+.account button,
+.account-btn,
+.account-button {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    cursor: pointer;
+    padding: 0;
+}
+
+.account img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.account-menu,
+.dropdown,
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    right: auto;
+    min-width: 170px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    padding: 8px;
+    z-index: 200;
+}
+
+.account-menu a,
+.dropdown a,
+.dropdown-menu a {
+    display: block;
+    padding: 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--text);
+}
+
+.account-menu a:hover,
+.dropdown a:hover,
+.dropdown-menu a:hover {
+    background: var(--header);
+}
+
+/* Navigation */
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+}
+
+nav a,
+nav button {
+    color: var(--text);
+    background: transparent;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+nav a:hover,
+nav button:hover {
+    background: var(--header);
+}
+
+nav .active {
+    background: var(--primary);
+    color: white;
+}
+
+/* Main content */
+
+main,
+.container {
+    width: 92%;
+    max-width: 1000px;
+    margin: 24px auto;
+}
+
+section {
+    margin-bottom: 24px;
+}
+
+h2 {
+    font-size: 21px;
+    margin-bottom: 16px;
+}
+
+h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+p {
+    line-height: 1.9;
+}
+
+/* Cards */
+
+.card,
+.news-card,
+.note-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 18px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s;
+}
+
+.card:hover,
+.news-card:hover,
+.note-card:hover {
+    transform: translateY(-2px);
+}
+
+/* Grid */
+
+.grid,
+.notes-grid,
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(240px, 1fr)
+    );
+    gap: 16px;
+}
+
+/* Buttons */
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.btn,
+.download-btn {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.btn:hover,
+.download-btn:hover {
+    background: var(--primary-hover);
+}
+
+/* Dark mode */
+
+#themeToggle,
+#darkModeToggle,
+.theme-toggle {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 13px;
+    cursor: pointer;
+}
+
+/* News */
+
+.news-date,
+.date,
+.meta {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.news-card p {
+    margin-top: 8px;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 22px;
+    margin-top: 30px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    header {
+        padding: 16px 12px 16px 60px;
+    }
+
+    header h1 {
+        font-size: 19px;
+    }
+
+    header .account {
+        left: 8px;
+    }
+
+    .account button,
+    .account-btn,
+    .account-button {
+        width: 38px;
+        height: 38px;
+    }
+
+    nav {
+        gap: 5px;
+        padding: 8px;
+    }
+
+    nav a,
+    nav button {
+        font-size: 13px;
+        padding: 9px 12px;
+    }
+
+    main,
+    .container {
+        width: 94%;
+        margin: 16px auto;
+    }
+
+    .grid,
+    .notes-grid,
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card,
+    .news-card,
+    .note-card {
+        padding: 14px;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+}
     </style>
 </head>
 
